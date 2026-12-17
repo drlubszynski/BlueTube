@@ -16,6 +16,7 @@ import { FreeImplantWizard } from './components/FreeImplantWizard';
 import { GlobalDComparator } from './components/GlobalDComparator';
 import { LibraryModal } from './components/LibraryModal';
 import { OnboardingFlow } from './components/OnboardingFlow';
+import { PagesNavigation } from './components/PagesNavigation';
 import { SmoothDrawer } from './components/SmoothDrawer';
 import { SurgicalDiagram2D } from './components/SurgicalDiagram2D';
 import {
@@ -810,6 +811,7 @@ export default function App() {
             )}
           </div>
         </div>
+        <PagesNavigation />
       </header>
 
       <div className="bluetube-header-fade" aria-hidden="true" />

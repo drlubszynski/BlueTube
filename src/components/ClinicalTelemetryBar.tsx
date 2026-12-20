@@ -24,7 +24,7 @@ export function ClinicalTelemetryBar({
     optimal: {
       container: 'border-emerald-200 bg-emerald-50/70 text-emerald-900',
       icon: <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />,
-      badgeText: 'Optimal',
+      badgeText: 'Pas d’alerte géométrique',
     },
     improvable: {
       container: 'border-amber-300 bg-amber-50/90 text-amber-900',
@@ -57,7 +57,7 @@ export function ClinicalTelemetryBar({
         aria-expanded={isOpen}
         aria-controls="clinical-telemetry-content"
         data-testid="clinical-telemetry-toggle"
-        className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3.5 py-2 text-left transition-colors hover:bg-slate-50/80"
+        className="flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3.5 py-2.5 text-left transition-colors hover:bg-slate-50/80"
       >
         <div className="flex items-center gap-2 min-w-0">
           {statusConfig.icon}
@@ -71,6 +71,13 @@ export function ClinicalTelemetryBar({
             {statusConfig.badgeText}
           </span>
         </div>
+        <span
+          className="order-3 basis-full truncate text-xs text-slate-600 sm:order-none sm:basis-auto sm:flex-1 sm:text-right"
+          title={geometry.safety.detail}
+          aria-live="polite"
+        >
+          {geometry.safety.detail}
+        </span>
         <div className="flex items-center gap-2 shrink-0">
           <span className="font-mono-tabular hidden sm:inline text-[11px] text-slate-500">
             Foret : <strong className="text-slate-800">{geometry.drillMarking}</strong>

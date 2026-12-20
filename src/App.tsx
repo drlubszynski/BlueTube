@@ -679,14 +679,14 @@ export default function App() {
       {/* Responsive BlueTube Top Banner */}
       <header className="bsp-topbar border-b">
         <div className="mx-auto flex max-w-[1540px] flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4 sm:px-6 sm:py-3">
-          {/* Left: Luminous Disclaimer CTA */}
+          {/* Left: Disclaimer */}
           <div className="order-1 flex items-center sm:justify-self-start">
             <button
               type="button"
               onClick={() => setDisclaimerOpen((o) => !o)}
               aria-expanded={disclaimerOpen}
               data-testid="disclaimer-toggle-btn"
-              className="disclaimer-luminous-btn inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0 hover:bg-slate-50 sm:px-3"
             >
               <Info className="h-3.5 w-3.5 text-sky-500 shrink-0" aria-hidden="true" />
               <span>Disclaimer</span>
@@ -721,7 +721,7 @@ export default function App() {
             <div
               role="group"
               aria-label="Thème Blue Sky Plan"
-              className="inline-flex h-8 items-center rounded-full border border-slate-300 bg-slate-100 p-0.5 shrink-0"
+              className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-slate-100 p-0.5 shrink-0"
             >
               <button
                 type="button"
@@ -730,9 +730,9 @@ export default function App() {
                 aria-label="Thème Clair"
                 aria-pressed={bspTheme === 'light'}
                 title="Thème Clair"
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
                   bspTheme === 'light'
-                    ? 'bg-white text-amber-500 shadow-xs'
+                    ? 'bg-white text-sky-800 shadow-xs'
                     : 'text-slate-400 hover:text-slate-700'
                 }`}
               >
@@ -745,7 +745,7 @@ export default function App() {
                 aria-label="Thème Foncé"
                 aria-pressed={bspTheme === 'dark'}
                 title="Thème Foncé"
-                className={`inline-flex h-7 w-7 -ml-0.5 items-center justify-center rounded-full transition-colors ${
+                className={`inline-flex h-10 w-10 -ml-0.5 items-center justify-center rounded-full transition-colors ${
                   bspTheme === 'dark'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'text-slate-400 hover:text-slate-700'
@@ -762,7 +762,7 @@ export default function App() {
               data-testid="print-sheet-btn"
               aria-label="Imprimer fiche"
               title="Imprimer fiche"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-700 shrink-0 transition-colors hover:border-sky-400 hover:text-sky-600"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-700 shrink-0 transition-colors hover:border-sky-500 hover:text-sky-700"
             >
               <Printer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
@@ -773,7 +773,7 @@ export default function App() {
               onClick={() => setLibraryOpen(true)}
               data-testid="header-library-btn"
               title="Ouvrir la bibliothèque des marques, systèmes de forage et implants"
-              className="disclaimer-luminous-btn inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0 hover:bg-slate-50 sm:px-3"
             >
               <BookOpen className="h-3.5 w-3.5 text-sky-500 shrink-0" aria-hidden="true" />
               <span>Bibliothèque</span>
@@ -789,7 +789,7 @@ export default function App() {
                 }}
                 data-testid="skip-onboarding-btn"
                 title="Accéder directement à l'interface complète du simulateur"
-                className="disclaimer-luminous-btn inline-flex h-8 items-center justify-center rounded-lg px-2.5 sm:px-3 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0 hover:bg-slate-50 sm:px-3"
               >
                 <span>Mode avancé</span>
               </button>
@@ -804,7 +804,7 @@ export default function App() {
                 }}
                 data-testid="back-to-assisted-btn"
                 title="Revenir au Mode assisté étape par étape"
-                className="disclaimer-luminous-btn inline-flex h-8 items-center justify-center rounded-lg px-2.5 sm:px-3 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold tracking-tight bsp-text whitespace-nowrap shrink-0 hover:bg-slate-50 sm:px-3"
               >
                 <span>Mode assisté</span>
               </button>
@@ -814,10 +814,13 @@ export default function App() {
         <PagesNavigation />
       </header>
 
-      <div className="bluetube-header-fade" aria-hidden="true" />
-
       {/* Main Workspace */}
-      <main id="top" className="mx-auto max-w-[1540px] space-y-3 px-3 pb-5 pt-1 sm:px-6">
+      <main
+        id="top"
+        className={`mx-auto max-w-[1540px] space-y-3 px-3 pt-1 sm:px-6 ${
+          !showOnboarding && params.mode !== 'caliper' ? 'pb-56 lg:pb-5' : 'pb-5'
+        }`}
+      >
         {/* Smoothly animated Disclaimer Drawer */}
         <SmoothDrawer open={disclaimerOpen}>
           <div
@@ -951,7 +954,21 @@ export default function App() {
             />
 
             <div className="min-w-0 space-y-3">
-              {/* 1. Coupe 2D à l'échelle */}
+              <div className="result-dock sticky z-20 lg:top-3">
+                <BlueSkyTubePanel
+                  geometry={geometry}
+                  theme={bspTheme}
+                  highlightedElement={highlightedElement}
+                  hasModifiedTube={hasModifiedTubeParams(params, geometry, geometry.activeKit)}
+                  onResetTubeParams={handleResetTubeParams}
+                />
+              </div>
+
+              <ClinicalTelemetryBar
+                geometry={geometry}
+                onApplySuggestion={handleApplySuggestion}
+              />
+
               <SurgicalDiagram2D
                 params={params}
                 geometry={geometry}
@@ -961,21 +978,6 @@ export default function App() {
                 onChangeParams={handleChangeParams}
                 onResetParam={handleResetParam}
                 onToggleFilter={handleToggleFilter}
-              />
-
-              {/* 2. Autonomous Blue Sky Plan "Tube de guidage logiciel" directly under Coupe 2D */}
-              <BlueSkyTubePanel
-                geometry={geometry}
-                theme={bspTheme}
-                highlightedElement={highlightedElement}
-                hasModifiedTube={hasModifiedTubeParams(params, geometry, geometry.activeKit)}
-                onResetTubeParams={handleResetTubeParams}
-              />
-
-              {/* 3. Full Width Clinical Telemetry Drawer */}
-              <ClinicalTelemetryBar
-                geometry={geometry}
-                onApplySuggestion={handleApplySuggestion}
               />
 
               {geometry.isPilotKit && (

@@ -47,11 +47,48 @@ test('Biotech tubeless kit defaults to 12.0 mm offset without pending suggestion
   assert.equal(boneGeom.blueSkyPlan.guideOffsetMm, geom.blueSkyPlan.guideOffsetMm);
   assert.equal(geom.safety.status, 'optimal');
   assert.equal(geom.blueSkyPlan.guideOffsetMm, 12.0);
-  assert.equal(geom.blueSkyPlan.guideHoleDiameterMm, 5.15);
+  assert.equal(geom.blueSkyPlan.guideHoleDiameterMm, 5.45);
+  assert.equal(geom.canonDiameter, 5.0);
+  assert.equal(FACTORY_DRILLING_KITS[0].userDefaults.guidingDiameterMm, 5.0);
   assert.equal(geom.blueSkyPlan.sleeveHeightMm, 4.0);
   // Drill adapts automatically to Ø 4.2 implant while remaining visibly narrower than implant
   assert.ok(geom.drillActiveDiameter < DEFAULT_SIMULATION_PARAMS.implantDiameter);
   assert.equal(geom.drillRingColorHex, '#2563EB');
+});
+
+test('Guide-hole design adds 0.3 mm to measured drill diameter without changing stored kit diameters', () => {
+  const withoutSleeve = computeImplantGeometry(
+    {
+      ...DEFAULT_SIMULATION_PARAMS,
+      mode: 'caliper',
+      wizardGuidingDiameter: 3.2,
+      wizardHasSleeve: false,
+      wizardPrintingClearance: 0.05,
+    },
+    FACTORY_DRILLING_KITS,
+  );
+
+  assert.equal(withoutSleeve.canonDiameter, 3.2);
+  assert.equal(withoutSleeve.wellDiameter, 3.55);
+  assert.equal(withoutSleeve.blueSkyPlan.guideHoleDiameterMm, 3.55);
+
+  const withSleeve = computeImplantGeometry(
+    {
+      ...DEFAULT_SIMULATION_PARAMS,
+      mode: 'caliper',
+      wizardGuidingDiameter: 3.2,
+      wizardHasSleeve: true,
+      wizardDrillToSleeveClearance: 0.1,
+      wizardSleeveWallThickness: 0.35,
+      wizardPrintingClearance: 0.05,
+    },
+    FACTORY_DRILLING_KITS,
+  );
+
+  assert.equal(withSleeve.canonDiameter, 3.2);
+  assert.equal(withSleeve.wellDiameter, 3.6);
+  assert.equal(withSleeve.blueSkyPlan.guideHoleDiameterMm, 4.35);
+  assert.equal(FACTORY_DRILLING_KITS[0].userDefaults.guidingDiameterMm, 5.0);
 });
 
 test('Biotech Mastertube above guide subtracts 0.5 mm sleeve lip; flush seating subtracts 0 mm; drill stop never alters BSP', () => {
@@ -72,7 +109,7 @@ test('Biotech Mastertube above guide subtracts 0.5 mm sleeve lip; flush seating 
   );
 
   assert.equal(above.blueSkyPlan.guideOffsetMm, 11.5);
-  assert.equal(above.blueSkyPlan.guideHoleDiameterMm, 5.85);
+  assert.equal(above.blueSkyPlan.guideHoleDiameterMm, 6.15);
   assert.equal(above.yResinGuideTop - above.yGuideTop, 0.5);
   // With sleeve (Mastertube), shortest safe drill from [6..16] suggests 8.0 mm
   assert.equal(above.suggestion?.patch.offsetOverride, 8.0);
@@ -588,7 +625,7 @@ test('All factory systems default to Sans douille and MIS MGUIDE Standard & Narr
   );
   assert.equal(misStdTubelessDefault.drillMarking, 'Ø4.1 · 11.5 mm');
   assert.equal(misStdTubelessDefault.matchedGuidedDrillLengthMm, 11.5);
-  assert.equal(misStdTubelessDefault.blueSkyPlan.guideHoleDiameterMm, 5.6);
+  assert.equal(misStdTubelessDefault.blueSkyPlan.guideHoleDiameterMm, 5.9);
   assert.equal(misStdTubelessDefault.blueSkyPlan.sleeveHeightMm, 5.0);
   assert.equal(misStdTubelessDefault.blueSkyPlan.guideOffsetMm, 9.5);
   assert.equal(misStdTubelessDefault.safety.status, 'optimal');
@@ -614,7 +651,7 @@ test('All factory systems default to Sans douille and MIS MGUIDE Standard & Narr
     FACTORY_DRILLING_KITS,
   );
   assert.equal(misWithSleeve.drillMarking, 'Ø3.2 · 10 mm');
-  assert.equal(misWithSleeve.blueSkyPlan.guideHoleDiameterMm, 6.6);
+  assert.equal(misWithSleeve.blueSkyPlan.guideHoleDiameterMm, 6.9);
   assert.equal(misWithSleeve.blueSkyPlan.sleeveHeightMm, 5.0);
   assert.equal(misWithSleeve.blueSkyPlan.guideOffsetMm, 9.5);
   assert.equal(misWithSleeve.safety.status, 'optimal');
@@ -646,7 +683,7 @@ test('All factory systems default to Sans douille and MIS MGUIDE Standard & Narr
     FACTORY_DRILLING_KITS,
   );
   assert.equal(narrowTubelessDefault.drillMarking, 'Ø3.2 · 10 mm');
-  assert.equal(narrowTubelessDefault.blueSkyPlan.guideHoleDiameterMm, 4.1);
+  assert.equal(narrowTubelessDefault.blueSkyPlan.guideHoleDiameterMm, 4.4);
   assert.equal(narrowTubelessDefault.blueSkyPlan.sleeveHeightMm, 5.0);
   assert.equal(narrowTubelessDefault.blueSkyPlan.guideOffsetMm, 9.5);
   assert.equal(narrowTubelessDefault.safety.status, 'optimal');
@@ -671,7 +708,7 @@ test('All factory systems default to Sans douille and MIS MGUIDE Standard & Narr
     },
     FACTORY_DRILLING_KITS,
   );
-  assert.equal(narrowWithSleeve.blueSkyPlan.guideHoleDiameterMm, 5.1);
+  assert.equal(narrowWithSleeve.blueSkyPlan.guideHoleDiameterMm, 5.4);
   assert.equal(narrowWithSleeve.blueSkyPlan.sleeveHeightMm, 5.0);
   assert.equal(narrowWithSleeve.blueSkyPlan.guideOffsetMm, 9.5);
   assert.equal(narrowWithSleeve.safety.status, 'optimal');

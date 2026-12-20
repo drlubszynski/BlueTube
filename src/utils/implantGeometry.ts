@@ -165,6 +165,7 @@ export interface ImplantPresetBrand {
 export const BIOTECH_KONTACT_DIAMETERS = [3.0, 3.6, 4.2, 4.8];
 export const BIOTECH_KONTACT_LENGTHS = [6.0, 8.0, 10.0, 12.0, 14.0, 16.0];
 export const BIOTECH_GUIDED_DRILL_LENGTHS = [6.0, 8.0, 10.0, 12.0, 14.0, 16.0];
+export const GUIDING_DRILL_DIAMETER_ALLOWANCE_MM = 0.3;
 
 export const GLOBAL_D_PILOT_DRILL_LENGTHS = [17.3, 19.0, 20.5, 22.0, 23.5, 25.5];
 export const GLOBAL_D_IMPLANT_LENGTHS = [6.0, 8.5, 10.0, 11.5, 13.0, 15.0];
@@ -1829,8 +1830,10 @@ export function computeImplantGeometry(
   }
 
   // Mechanical drill-to-guide clearance (for deviation cone & bore inside sleeve/resin)
+  // Keep the measured diameter intact and apply the separate design allowance to calculated bores.
+  const designDrillDiameter = canonDiameter + GUIDING_DRILL_DIAMETER_ALLOWANCE_MM;
   const wellDiameter = roundTo(
-    canonDiameter + (showSleeve ? drillToSleeveClearanceMm : printingClearanceMm),
+    designDrillDiameter + (showSleeve ? drillToSleeveClearanceMm : printingClearanceMm),
     2,
   );
   const diametralClearance = roundTo(Math.max(0, wellDiameter - canonDiameter), 3);
@@ -1843,10 +1846,10 @@ export function computeImplantGeometry(
     showSleeve && sleeveSeating === 'above' ? sleeveLipThicknessMm : 0.0;
   const bspGuideOffsetMm = roundTo(offsetCao - effectiveLipDeduction, 2);
 
-  // - Without sleeve: canon + 3D printing clearance
-  // - With sleeve: canon + drill-to-sleeve clearance + 2 * sleeve wall + 3D printing clearance
+  // - Without sleeve: adjusted drill diameter + 3D printing clearance
+  // - With sleeve: adjusted drill diameter + drill-to-sleeve clearance + 2 * sleeve wall + 3D printing clearance
   const bspGuideHoleDiameterMm = roundTo(
-    canonDiameter +
+    designDrillDiameter +
       (showSleeve ? drillToSleeveClearanceMm + 2 * sleeveWallThicknessMm : 0) +
       printingClearanceMm,
     2,

@@ -18,6 +18,7 @@ import {
 import {
   ComputedGeometry,
   DEFAULT_SIMULATION_PARAMS,
+  GUIDING_DRILL_DIAMETER_ALLOWANCE_MM,
   ResettableParamKey,
   SimulationParams,
   clamp,
@@ -1545,7 +1546,7 @@ export function CaliperWizard({
           <CaliperParamSlider
             id="wiz-guiding-dia"
             labelFr="Diamètre partie guidante"
-            note="Base du calcul du « Diamètre du trou de guidage »."
+            note={`Le calcul ajoute ${GUIDING_DRILL_DIAMETER_ALLOWANCE_MM.toFixed(2).replace('.', ',')} mm à la mesure, en plus des jeux configurés. Vérifiez la valeur recommandée par le fabricant.`}
             value={params.wizardGuidingDiameter}
             defaultValue={DEFAULT_SIMULATION_PARAMS.wizardGuidingDiameter}
             min={1.5}

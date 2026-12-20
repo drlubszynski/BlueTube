@@ -104,8 +104,8 @@ export function ImplantSelectionSection({
       <div
         key={model.id}
         data-testid={`${isAssisted ? 'onb-' : ''}implant-model-${model.id}`}
-        className={`flex items-start justify-between gap-1.5 rounded-lg border transition-colors ${
-          isAssisted ? 'p-3' : 'px-2 py-1.5'
+        className={`flex items-start justify-between gap-2 rounded-xl border-2 transition-colors ${
+          isAssisted ? 'min-h-24 p-4' : 'px-2 py-1.5'
         } ${
           isSelected
             ? 'border-sky-600 bg-sky-50/70'
@@ -114,24 +114,33 @@ export function ImplantSelectionSection({
       >
         <button
           type="button"
+          aria-pressed={isSelected}
           onClick={() => onSelectImplantModel(model)}
-          className="min-w-0 flex-1 space-y-0.5 text-left"
+          className="min-w-0 flex-1 space-y-1 text-left"
         >
           <div className="flex items-center justify-between gap-1.5">
             <span
               className={`truncate font-bold leading-tight text-slate-900 ${
-                isAssisted ? 'text-sm' : 'text-[11.5px]'
+                isAssisted ? 'text-base' : 'text-[11.5px]'
               }`}
             >
               {model.brand}
             </span>
           </div>
           <div>
-            <span className="inline-flex items-center rounded bg-sky-100 px-1.5 py-0.5 text-[9.5px] font-semibold text-sky-800">
+            <span
+              className={`inline-flex items-center rounded bg-sky-100 px-2 py-1 font-semibold text-sky-800 ${
+                isAssisted ? 'text-[11px]' : 'text-[9.5px]'
+              }`}
+            >
               {model.model}
             </span>
           </div>
-          <div className="font-mono-tabular truncate text-[10px] text-slate-500">
+          <div
+            className={`font-mono-tabular truncate text-slate-500 ${
+              isAssisted ? 'text-[11px]' : 'text-[10px]'
+            }`}
+          >
             Ø {model.diametersMm.map((d) => formatMetricMm(d)).join(' · ')} | L{' '}
             {model.lengthsMm
               .map((l) => (Number.isInteger(l) ? l.toFixed(0) : l.toFixed(1)))
@@ -189,16 +198,16 @@ export function ImplantSelectionSection({
   return (
     <div className="space-y-2.5">
       {/* Library Mode Header */}
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div
             className={`font-bold text-slate-800 ${
-              isAssisted ? 'text-xs' : 'text-[11px]'
+              isAssisted ? 'text-sm' : 'text-[11px]'
             }`}
           >
             {isStrictGuided ? 'Gamme compatible stricte' : 'Bibliothèque implants'}
           </div>
-          <div className="truncate text-[10.5px] text-slate-500">
+          <div className={`text-slate-500 ${isAssisted ? 'text-xs' : 'truncate text-[10.5px]'}`}>
             {isStrictGuided
               ? `${activeKit.implantBrandName ?? activeKit.name} · ${activeKit.implantModelName ?? 'Gamme guidée'}`
               : 'Top 3 les plus utilisés (tous implants compatibles foret pilote)'}
@@ -217,7 +226,9 @@ export function ImplantSelectionSection({
             type="button"
             onClick={onOpenFreeImplantWizard}
             data-testid={isAssisted ? 'onb-open-free-implant-btn' : 'open-free-implant-btn'}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-sky-300 bg-sky-50/70 px-2.5 py-1 text-[10.5px] font-semibold text-sky-800 hover:bg-sky-100"
+            className={`inline-flex min-h-10 shrink-0 items-center gap-1 rounded-lg border border-sky-300 bg-sky-50/70 px-3 font-semibold text-sky-800 hover:bg-sky-100 ${
+              isAssisted ? 'text-xs' : 'text-[10.5px]'
+            }`}
           >
             <Plus className="h-3 w-3" aria-hidden="true" />
             Saisie libre
@@ -227,7 +238,7 @@ export function ImplantSelectionSection({
 
       {/* Compatible Implant Cards (strictly filtered for guided kits) */}
       <div
-        className="space-y-1.5"
+        className={isAssisted ? 'space-y-2.5' : 'space-y-1.5'}
         data-testid={isAssisted ? 'onb-pilot-implant-library' : 'pilot-implant-library'}
       >
         <div

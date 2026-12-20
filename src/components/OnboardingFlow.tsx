@@ -87,50 +87,124 @@ export function OnboardingFlow({
     <section
       data-testid="onboarding-flow"
       aria-label="Mode assisté étape par étape BlueTube"
-      className="mx-auto max-w-4xl space-y-3 pt-1 pb-2"
+      className="mx-auto max-w-6xl space-y-6 py-4 sm:space-y-8 sm:py-8"
     >
-      {/* Hero Purpose Banner */}
       <div
         data-testid="onboarding-purpose-banner"
-        className="hero-purpose-card rounded-xl border px-3.5 py-2.5 text-center shadow-xs sm:px-5 sm:py-3"
+        className="grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-end"
       >
-        <p className="text-xs sm:text-[15px] font-medium leading-snug text-slate-700">
-          <span className="hero-kw-scale font-bold">
-            Simulez votre système de forage implantaire
-          </span>{' '}
-          à l&apos;échelle pour déterminer les{' '}
-          <span className="hero-kw-tube font-extrabold">
-            paramètres du tube de guidage
-          </span>{' '}
-          de <span className="hero-kw-bsp font-extrabold">BlueSkyPlan</span>.
-        </p>
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-700">
+            BlueTube · Assistant de configuration
+          </p>
+          <h1 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+            Paramétrez votre guide implantaire
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            Choisissez votre système de forage et votre implant. BlueTube calcule les dimensions
+            du tube à reporter dans Blue Sky Plan.
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-4 border-t border-slate-200 pt-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+          <div>
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              Résultat
+            </dt>
+            <dd className="mt-1 text-sm font-bold text-slate-900">Paramètres Blue Sky Plan</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              Outil
+            </dt>
+            <dd className="mt-1 text-sm font-bold text-slate-900">Simulation géométrique</dd>
+          </div>
+        </dl>
       </div>
 
-      {/* Step-by-Step Card */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="bsp-section-header border-b px-3.5 py-3 sm:px-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex shrink-0 items-center rounded-md border border-emerald-200 bg-emerald-50/70 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-700">
-              Mode assisté
-            </span>
-            <span className="font-mono-tabular shrink-0 rounded border border-slate-300/70 bg-white/70 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="bsp-section-header border-b px-4 py-5 sm:px-7 sm:py-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-700">
+                Configuration guidée
+              </p>
+              <h2 className="mt-2 text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                {step === 1
+                  ? step1Mode === 'pick'
+                    ? 'Choisissez votre système de forage'
+                    : `Configurez ${activeSystem?.name ?? 'votre système'}`
+                  : 'Sélectionnez votre implant'}
+              </h2>
+            </div>
+            <span className="font-mono-tabular inline-flex min-h-9 shrink-0 items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700">
               {step === 1 && step1Mode === 'configure'
                 ? 'Étape 1B / 2 — Configuration'
                 : `Étape ${step} / 2`}
             </span>
           </div>
-          <h2 className="mt-1.5 text-sm sm:text-[15px] font-bold leading-snug text-slate-900">
-            {step === 1
-              ? step1Mode === 'pick'
-                ? '1. Quel système de forage souhaitez-vous utiliser ?'
-                : `Configuration du système — ${activeSystem?.name ?? ''}`
-              : '2. Quel implant souhaitez-vous poser ?'}
-          </h2>
+
+          <ol
+            aria-label="Progression de la configuration"
+            className="mt-5 grid grid-cols-2 gap-2 sm:gap-3"
+          >
+            <li
+              aria-current={step === 1 ? 'step' : undefined}
+              className={`flex min-w-0 items-center gap-2.5 rounded-xl border p-3 ${
+                step === 1
+                  ? 'border-sky-500 bg-sky-50/80'
+                  : 'border-emerald-200 bg-emerald-50/70'
+              }`}
+            >
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                  step === 1
+                    ? 'bg-sky-700 text-white'
+                    : 'bg-emerald-700 text-white'
+                }`}
+              >
+                {step === 1 ? '01' : <CheckCircle2 className="h-4 w-4" aria-hidden="true" />}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-xs font-bold text-slate-900 sm:text-sm">
+                  Système de forage
+                </span>
+                <span className="hidden text-xs text-slate-600 sm:block">
+                  Trousse et mode de guidage
+                </span>
+              </span>
+            </li>
+            <li
+              aria-current={step === 2 ? 'step' : undefined}
+              className={`flex min-w-0 items-center gap-2.5 rounded-xl border p-3 ${
+                step === 2
+                  ? 'border-sky-500 bg-sky-50/80'
+                  : 'border-slate-200 bg-slate-50/70'
+              }`}
+            >
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                  step === 2
+                    ? 'bg-sky-700 text-white'
+                    : 'bg-slate-200 text-slate-600'
+                }`}
+              >
+                02
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-xs font-bold text-slate-900 sm:text-sm">
+                  Implant
+                </span>
+                <span className="hidden text-xs text-slate-600 sm:block">
+                  Modèle et dimensions
+                </span>
+              </span>
+            </li>
+          </ol>
         </div>
 
         {/* STEP 1A: PICK SYSTEM */}
         {step === 1 && step1Mode === 'pick' && activeSystem && (
-          <div className="space-y-3.5 p-3.5 sm:p-5">
+          <div className="space-y-4 p-4 sm:p-6">
             <div className="flex flex-col gap-1 text-xs sm:flex-row sm:items-center sm:justify-between">
               <span className="flex items-center gap-1.5 font-bold text-slate-900">
                 <SlidersHorizontal
@@ -173,7 +247,7 @@ export function OnboardingFlow({
                   setStep1Mode('configure');
                 }}
                 data-testid="onboarding-next-btn"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-sky-600 px-4 py-2.5 sm:py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-700 sm:w-auto"
               >
                 <span>Configurer ce système</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

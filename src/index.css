@@ -397,46 +397,6 @@ input[type='number'].no-spin {
   color: #38bdf8;
 }
 
-.hero-purpose-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(240, 249, 255, 0.85));
-  border-color: rgba(14, 165, 233, 0.25);
-}
-
-[data-bsp-theme='dark'] .hero-purpose-card {
-  background: linear-gradient(135deg, rgba(35, 42, 54, 0.92), rgba(26, 36, 51, 0.88));
-  border-color: rgba(56, 189, 248, 0.28);
-}
-
-.hero-kw-tube {
-  background: linear-gradient(95deg, #0284c7 0%, #2563eb 55%, #0891b2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-[data-bsp-theme='dark'] .hero-kw-tube {
-  background: linear-gradient(95deg, #7dd3fc 0%, #38bdf8 52%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-kw-bsp {
-  color: #0369a1;
-}
-
-[data-bsp-theme='dark'] .hero-kw-bsp {
-  color: #60a5fa;
-}
-
-.hero-kw-scale {
-  color: #0f766e;
-}
-
-[data-bsp-theme='dark'] .hero-kw-scale {
-  color: #34d399;
-}
-
 .param-highlight-ring {
   border-color: #075985 !important;
   background-color: rgba(7, 89, 133, 0.08) !important;

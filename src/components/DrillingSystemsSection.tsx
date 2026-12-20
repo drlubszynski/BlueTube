@@ -337,14 +337,15 @@ export function DrillingSystemsSection({
         key={group.groupId}
         data-testid={`${testPrefix}-system-${displayedKit.id}`}
         data-system-group={group.groupId}
-        className={`relative rounded-xl border transition-all ${
+        className={`relative rounded-2xl border-2 transition-colors ${
           isGroupActive
-            ? 'border-sky-600 bg-sky-50/70'
-            : 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/30'
+            ? 'border-sky-600 bg-sky-50/80 shadow-sm'
+            : 'border-slate-200 bg-white hover:border-slate-400'
         }`}
       >
         <button
           type="button"
+          aria-pressed={isGroupActive}
           onClick={() => {
             setKitMenuOpenId(null);
             setHistoryOpenId(null);
@@ -357,26 +358,26 @@ export function DrillingSystemsSection({
               );
             }
           }}
-          className={`flex w-full items-center justify-between gap-2.5 text-left ${
-            isAssisted ? 'p-3.5' : 'p-2.5'
+          className={`flex w-full items-center justify-between gap-3 text-left ${
+            isAssisted ? 'min-h-[88px] p-4 sm:p-5' : 'p-2.5'
           }`}
         >
-          <div className="flex min-w-0 items-start gap-2.5">
+          <div className="flex min-w-0 items-start gap-3">
             <div className="pt-0.5 shrink-0">
               <BrandLogo groupId={group.groupId} size={isAssisted ? 'md' : 'sm'} />
             </div>
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex flex-wrap items-center gap-1.5">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={`font-bold leading-snug text-slate-900 ${
-                    isAssisted ? 'text-sm' : 'text-xs'
+                    isAssisted ? 'text-base sm:text-lg' : 'text-xs'
                   }`}
                 >
                   {group.groupName}
                 </span>
                 <span
                   className={`inline-flex items-center rounded px-1.5 py-0.5 font-bold tracking-wide ${
-                    isAssisted ? 'text-[10px]' : 'text-[9.5px]'
+                    isAssisted ? 'text-[11px]' : 'text-[9.5px]'
                   } ${
                     group.kind === 'pilot'
                       ? 'bg-amber-100 text-amber-800'
@@ -388,7 +389,7 @@ export function DrillingSystemsSection({
                 {hasSubSystems && (
                   <span
                     className={`inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-600 ${
-                      isAssisted ? 'text-[10px]' : 'text-[9.5px]'
+                      isAssisted ? 'text-[11px]' : 'text-[9.5px]'
                     }`}
                   >
                     {group.kits.length} variantes
@@ -397,7 +398,7 @@ export function DrillingSystemsSection({
               </div>
               <div
                 className={`leading-snug text-slate-500 ${
-                  isAssisted ? 'text-[11px]' : 'text-[10.5px]'
+                  isAssisted ? 'text-xs sm:text-[13px]' : 'text-[10.5px]'
                 }`}
               >
                 {getKitSubtitle(displayedKit, effectiveHasSleeve)}
@@ -405,10 +406,10 @@ export function DrillingSystemsSection({
             </div>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10.5px] font-semibold text-slate-600">
+          <span className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700">
             {isAssisted ? (
               <>
-                <span className="hidden sm:inline">Configurer</span>
+                <span className="hidden sm:inline">Choisir</span>
                 <ChevronRight className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
               </>
             ) : (
@@ -439,10 +440,10 @@ export function DrillingSystemsSection({
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       {/* Alphabetical Drilling Systems List (No drag-and-drop, no hover reveal) */}
       <div
-        className="space-y-1.5"
+        className={isAssisted ? 'space-y-2.5' : 'space-y-1.5'}
         data-testid={isAssisted ? 'onb-systems-list' : 'top-kits-list'}
       >
         {alphaGroups.map(renderSystemGroupCard)}
@@ -453,11 +454,11 @@ export function DrillingSystemsSection({
         type="button"
         onClick={onOpenCaliperAssistant}
         data-testid={isAssisted ? 'onb-launch-caliper-btn' : 'open-caliper-assistant-btn'}
-        className={`flex w-full items-center justify-between gap-2 rounded-lg border text-left transition-colors ${
+        className={`flex w-full items-center justify-between gap-2 rounded-xl border text-left transition-colors ${
           !isAssisted && params.mode === 'caliper'
             ? 'border-sky-600 bg-sky-600 text-white shadow-xs'
             : 'border-sky-300 bg-sky-50/70 text-sky-950 hover:bg-sky-100/80'
-        } ${isAssisted ? 'px-3.5 py-2.5' : 'px-2.5 py-2'}`}
+        } ${isAssisted ? 'min-h-14 px-4 py-3' : 'px-2.5 py-2'}`}
       >
         <div className="flex items-center gap-2 min-w-0">
           <span

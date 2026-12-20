@@ -91,9 +91,9 @@ export function BlueSkyTubePanel({
     }
   };
 
-  const holeStr = blueSkyPlan.guideHoleDiameterMm.toFixed(2);
-  const heightStr = blueSkyPlan.sleeveHeightMm.toFixed(2);
-  const offsetStr = blueSkyPlan.guideOffsetMm.toFixed(2);
+  const holeStr = blueSkyPlan.guideHoleDiameterMm.toFixed(2).replace('.', ',');
+  const heightStr = blueSkyPlan.sleeveHeightMm.toFixed(2).replace('.', ',');
+  const offsetStr = blueSkyPlan.guideOffsetMm.toFixed(2).replace('.', ',');
 
   const handleCopyAll = () => {
     const summary = `Diamètre du trou de guidage: ${holeStr} mm | Hauteur du tube: ${heightStr} mm | Décalage du guide: ${offsetStr} mm`;
@@ -207,19 +207,19 @@ export function BlueSkyTubePanel({
           <div className="min-w-0">
             <dt className="text-xs font-medium leading-tight text-slate-600">Ø trou</dt>
             <dd className="font-mono-tabular mt-0.5 whitespace-nowrap text-sm font-semibold">
-              {holeStr.replace('.', ',')} mm
+              {holeStr} mm
             </dd>
           </div>
           <div className="min-w-0">
             <dt className="text-xs font-medium leading-tight text-slate-600">Hauteur</dt>
             <dd className="font-mono-tabular mt-0.5 whitespace-nowrap text-sm font-semibold">
-              {heightStr.replace('.', ',')} mm
+              {heightStr} mm
             </dd>
           </div>
           <div className="min-w-0">
             <dt className="text-xs font-medium leading-tight text-slate-600">Décalage</dt>
             <dd className="font-mono-tabular mt-0.5 whitespace-nowrap text-sm font-semibold">
-              {offsetStr.replace('.', ',')} mm
+              {offsetStr} mm
             </dd>
           </div>
         </dl>
@@ -267,7 +267,7 @@ export function BlueSkyTubePanel({
                   data-testid="bsp-hole-diameter"
                   className="font-mono-tabular min-w-0 whitespace-nowrap font-semibold"
                 >
-                  {holeStr.replace('.', ',')} mm
+                  {holeStr} mm
                 </span>
                 {copyFeedback?.key === 'diameter' && copyFeedback.success ? (
                   <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
@@ -296,7 +296,7 @@ export function BlueSkyTubePanel({
                   data-testid="bsp-sleeve-height"
                   className="font-mono-tabular min-w-0 whitespace-nowrap font-semibold"
                 >
-                  {heightStr.replace('.', ',')} mm
+                  {heightStr} mm
                 </span>
                 {copyFeedback?.key === 'height' && copyFeedback.success ? (
                   <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
@@ -327,7 +327,7 @@ export function BlueSkyTubePanel({
                     isDark ? 'text-sky-300' : 'text-sky-700'
                   }`}
                 >
-                  {offsetStr.replace('.', ',')} mm
+                  {offsetStr} mm
                 </span>
                 {copyFeedback?.key === 'offset' && copyFeedback.success ? (
                   <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />

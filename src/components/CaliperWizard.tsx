@@ -666,9 +666,9 @@ export function CaliperWizard({
   const sleeveResinOffsetY =
     params.wizardSleeveSeating === 'above' ? yStopBottom + sleeveLipPx : yStopBottom;
 
-  const holeStr = blueSkyPlan.guideHoleDiameterMm.toFixed(2);
-  const heightStr = blueSkyPlan.sleeveHeightMm.toFixed(2);
-  const offsetStr = blueSkyPlan.guideOffsetMm.toFixed(2);
+  const holeStr = blueSkyPlan.guideHoleDiameterMm.toFixed(2).replace('.', ',');
+  const heightStr = blueSkyPlan.sleeveHeightMm.toFixed(2).replace('.', ',');
+  const offsetStr = blueSkyPlan.guideOffsetMm.toFixed(2).replace('.', ',');
   const isDark = theme === 'dark';
 
   const isBinaryChoiceStep =
@@ -2086,7 +2086,7 @@ export function CaliperWizard({
                       className="bsp-tube-field flex h-8 items-center justify-between rounded border px-2.5 text-xs hover:border-sky-500"
                     >
                       <span className="font-mono-tabular font-semibold">
-                        {holeStr.replace('.', ',')} mm
+                        {holeStr} mm
                       </span>
                       {copiedKey === 'diameter' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
@@ -2104,7 +2104,7 @@ export function CaliperWizard({
                       className="bsp-tube-field flex h-8 items-center justify-between rounded border px-2.5 text-xs hover:border-sky-500"
                     >
                       <span className="font-mono-tabular font-semibold">
-                        {heightStr.replace('.', ',')} mm
+                        {heightStr} mm
                       </span>
                       {copiedKey === 'height' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
@@ -2128,7 +2128,7 @@ export function CaliperWizard({
                           isDark ? 'text-sky-300' : 'text-sky-700'
                         }`}
                       >
-                        {offsetStr.replace('.', ',')} mm
+                        {offsetStr} mm
                       </span>
                       {copiedKey === 'offset' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
